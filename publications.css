@@ -1,0 +1,52 @@
+.home-link,.all-bib{
+  display:flex;align-items:center;gap:8px
+}
+.home-link .icon{transform:rotate(90deg);width:17px;height:17px}
+.pub-heading{padding:clamp(56px,6.2vw,96px) 0 clamp(32px,3.6vw,52px);display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.pub-heading h1{display:block;font-size:clamp(49px,6vw,85px);font-weight:455;letter-spacing:-.043em;word-spacing:0;line-height:1.09}
+html[lang=zh] .pub-heading h1{font-size:clamp(38px,4.6vw,64px);letter-spacing:.03em;font-weight:540;line-height:1.23}
+.all-bib{padding:9px 0;flex:none;color:var(--link);font-size:15px;font-weight:560}
+.all-bib:hover{text-decoration:underline;text-underline-offset:4px}
+.year-group{display:grid;grid-template-columns:minmax(120px,18%) minmax(0,1fr);border-top:1px solid var(--line);padding:clamp(32px,3.5vw,48px) 0 14px}
+.year-group h2{align-self:start;position:sticky;top:32px;font:450 clamp(36px,3.3vw,50px)/1.1 var(--serif)!important;letter-spacing:-.025em!important;color:var(--ink)}
+.year-list{min-width:0}
+.publication{padding:0 0 27px;position:relative}
+.publication+.publication{border-top:1px solid var(--hair);padding-top:33px}
+.publication h3{font:485 clamp(24px,2.05vw,30px)/1.18 var(--serif)!important;letter-spacing:-.016em!important;max-width:58ch;text-wrap:pretty}
+.publication h3 a:hover{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.authors,.source{font-size:clamp(15px,1.15vw,17px);line-height:1.65;color:var(--body);text-wrap:pretty}
+.authors{margin-top:12px}
+.authors strong{color:var(--ink);font-weight:700;white-space:nowrap}
+.source{color:var(--mute);margin-top:2px}
+.source cite{font-style:normal}
+.locator{white-space:nowrap}
+@media (max-width:860px){
+  .pub-heading{align-items:flex-start;flex-direction:column;gap:12px;padding:45px 0 28px}
+  .all-bib{font-size:14px}
+  .year-group{grid-template-columns:1fr;padding:31px 0 8px;gap:22px}
+  .year-group h2{position:static;font-size:34px!important}
+  .publication h3{font-size:clamp(23px,4vw,26px)!important}
+  .publication{padding-bottom:22px}
+  .publication+.publication{padding-top:28px}
+}
+@media(max-width:580px){
+  .pub-heading{padding:38px 0 20px;gap:9px}
+  .pub-heading h1{font-size:clamp(33px,9.9vw,49px)}
+  .year-group{gap:15px;padding:25px 0 5px}
+  .year-group h2{font-size:30px!important}
+  .publication h3{font-size:22px!important;line-height:1.24!important}
+  .authors,.source{font-size:14px;line-height:1.65}
+  .authors{margin-top:10px}
+}
+@media print {
+  .pub-heading{padding:0 0 12px}
+  .pub-heading h1{font-size:32pt}
+  .all-bib{display:none}
+  .year-group{display:block;padding:15px 0 6px}
+  .year-group h2{font-size:22pt!important;position:static;break-after:avoid;margin-bottom:8px}
+  .publication{padding:0 0 8px}
+  .publication+.publication{padding-top:15px}
+  .publication h3{font-size:14pt!important}
+  .authors,.source{font-size:10pt;line-height:1.4}
+  .authors,.source,.references{margin-top:3px}
+}
