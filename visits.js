@@ -29,15 +29,17 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch(endpoint + (repeat ? '?readOnly=true' : ''), {
+      const response = await fetch(endpoint + (repeat ? '?readOnly=true&timeline=total' : ''), {
         credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
         signal: controller.signal
       });
       if (!response.ok) return;
       const {value} = await response.json();
       if (!Number.isSafeInteger(value) || value < 0) return;
-      show(value);
-      try { localStorage.setItem(key, JSON.stringify({time: Date.now(), total: value})); }
+      // A cached read can briefly trail the total returned by the write.
+      const total = repeat && Number.isSafeInteger(last.total) ? Math.max(last.total, value) : value;
+      show(total);
+      try { localStorage.setItem(key, JSON.stringify({time: Date.now(), total})); }
       catch { /* Storage may be disabled. */ }
     } catch { /* Keep the last known value, never invent a count. */ }
     finally { clearTimeout(timeout); }
@@ -46,7 +48,8 @@
   async function start() {
     if (document.visibilityState !== 'visible') return;
     document.removeEventListener('visibilitychange', start);
-    show(previous().total);
+    const last = previous();
+    if (Date.now() - last.time < windowMs) show(last.total);
     // Serialize simultaneous tabs so only the first one records a visit.
     if (navigator.locks) {
       try { await navigator.locks.request(key, update); return; }
