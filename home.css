@@ -207,6 +207,14 @@ html[data-theme=dark] #theme .i-sun{color:#ffd28a}
 /* Give the major sections one full-width rule, with room on either side. */
 .D .sections>section{border-top:1px solid #cbd9e8;margin-top:calc(var(--between) - 5px);padding-top:calc(var(--between) - 6px)}
 html[data-theme=dark] .D .sections>section{border-top-color:#394c61}
+.iclr-note{display:flex;gap:7px;align-items:flex-start;margin:4px 0 2px;color:var(--soft);font-size:14.5px;line-height:1.65;text-wrap:pretty}
+.iclr-note svg{flex:none;color:var(--link);margin-top:3px}
+.iclr-note .score-pair{white-space:nowrap;font-variant-numeric:tabular-nums}
+.iclr-note strong{color:var(--ink)}
+.iclr-note a{color:#05695e}
+html[data-theme=dark] .iclr-note a{color:#66d7bf}
+@media(max-width:660px){.iclr-note{font-size:14px;gap:6px}}
+@media(max-width:560px){.iclr-note .paper-result{display:block}}
 /* Match the heading marks to the ink and the active navigation underline. */
 .D section h2{display:flex;align-items:center;gap:10px}
 .D section h2 .ico{width:25px;height:25px;color:#204e80;stroke-width:1.85;position:relative;top:-.075em}
