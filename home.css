@@ -211,8 +211,9 @@ html[data-theme=dark] .D .sections>section{border-top-color:#394c61}
 .iclr-note svg{flex:none;color:var(--link);margin-top:3px}
 .iclr-note .score-pair{white-space:nowrap;font-variant-numeric:tabular-nums}
 .iclr-note strong{color:var(--ink)}
-.iclr-note a{color:#05695e}
-html[data-theme=dark] .iclr-note a{color:#66d7bf}
+.D{--score:#923e39}
+html[data-theme=dark] .D{--score:#f4a89d}
+.iclr-note a{color:var(--score)}
 @media(max-width:660px){.iclr-note{font-size:14px;gap:6px}}
 @media(max-width:560px){.iclr-note .paper-result{display:block}}
 /* Match the heading marks to the ink and the active navigation underline. */
@@ -251,7 +252,7 @@ html[data-theme=dark] .D dialog{color-scheme:light}
 }
 @media(max-width:350px){.D .links{column-gap:10px}.D .links a{gap:4px}}
 
-.selected{--line-color:#dae3ed;--score:#05695e}
+.selected{--line-color:#dae3ed}
 .selected a .ico{width:16px;height:16px;stroke-width:2.15}
 .selected .papers-title{align-items:center;margin-bottom:16px}
 .D .selected .papers-title a{padding-left:0;min-height:27px}
@@ -280,7 +281,7 @@ html[data-theme=dark] .D dialog{color-scheme:light}
 #figure-viewer h2{font:580 16px/1.4 DM,sans-serif;margin:0;letter-spacing:0;color:#142d4f}
 #figure-viewer button{font-size:24px;width:30px;height:30px;flex:none;line-height:1}
 #figure-viewer img{display:block;max-width:100%;max-height:73dvh;object-fit:contain;margin:auto}
-html[data-theme=dark] .selected{--score:#66d7bf;--line-color:#354457}
+html[data-theme=dark] .selected{--line-color:#354457}
 html[data-theme=dark] .selected .diagram{padding:4px}
 @media(max-width:800px){
  .selected article{grid-template-columns:21% minmax(0,1fr)}
