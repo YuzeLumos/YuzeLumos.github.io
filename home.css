@@ -207,6 +207,12 @@ html[data-theme=dark] #theme .i-sun{color:#ffd28a}
 /* Give the major sections one full-width rule, with room on either side. */
 .D .sections>section{border-top:1px solid #cbd9e8;margin-top:calc(var(--between) - 5px);padding-top:calc(var(--between) - 6px)}
 html[data-theme=dark] .D .sections>section{border-top-color:#394c61}
+.visits{width:89%;max-width:var(--wide);margin:-12px auto 0;padding:18px 0 27px;border-top:1px solid #dae3ed;color:var(--soft);font-size:13.5px;line-height:1.6}
+.visit-count{display:flex;justify-content:center;align-items:center;gap:7px}
+.visit-count strong{font-variant-numeric:tabular-nums;color:var(--title);font-weight:650;margin-inline:2px}
+.visit-count svg{color:var(--link)}
+html:lang(zh) .visit-count [lang=en],html:lang(en) .visit-count [lang=zh-CN]{display:none}
+html[data-theme=dark] .visits{border-top-color:#394c61}
 .iclr-note{display:flex;gap:7px;align-items:flex-start;margin:4px 0 2px;color:var(--soft);font-size:14.5px;line-height:1.65;text-wrap:pretty}
 .iclr-note svg{flex:none;color:var(--link);margin-top:3px}
 .iclr-note .score-pair{white-space:nowrap;font-variant-numeric:tabular-nums}
